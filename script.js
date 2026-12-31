@@ -38,21 +38,44 @@
 
   const wishInput = document.getElementById("wish-input");
   const wishResult = document.getElementById("wish-result");
-  document.getElementById("wish-button").addEventListener("click", () => {
+  const wishButton = document.getElementById("wish-button");
+  let wishSubmitting = false;
+  async function submitWish() {
+    if (wishSubmitting) return;
     const wish = wishInput.value.trim();
-    wishResult.textContent = wish
-      ? `“${wish}” — released into 2027.`
-      : "A wish becomes real the moment you give it a direction.";
-    if (wish) {
+    if (!wish) {
+      wishResult.textContent = "A wish becomes real the moment you give it a direction.";
+      wishInput.focus();
+      return;
+    }
+
+    wishSubmitting = true;
+    wishButton.disabled = true;
+    wishInput.disabled = true;
+    try {
+      await fetch("https://docs.google.com/forms/d/e/1FAIpQLSc90yLb8rTf5TsxWfaJ7rnyCP8m45vJqQTrnoagqc_OJRikXg/formResponse", {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams({ "entry.1622949281": wish })
+      });
+      wishResult.textContent = `“${wish}” — sent to the New Year Wishes form.`;
       wishInput.value = "";
       launchBurst(window.innerWidth * .5, window.innerHeight * .63, 36);
-      showToast("Your wish is on its way");
-    } else {
-      wishInput.focus();
+      showToast("Your wish was sent to the form");
+    } catch (error) {
+      console.error("Could not submit the New Year wish:", error);
+      wishResult.textContent = "Your wish could not be sent. Please try again.";
+      showToast("Could not send your wish");
+    } finally {
+      wishSubmitting = false;
+      wishButton.disabled = false;
+      wishInput.disabled = false;
     }
-  });
+  }
+  wishButton.addEventListener("click", submitWish);
   wishInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter") document.getElementById("wish-button").click();
+    if (event.key === "Enter") wishButton.click();
   });
 
   const sparksCanvas = document.getElementById("sparkles");
