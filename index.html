@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120d1d">
+  <meta name="description" content="A magical New Year's welcome filled with fireworks, lanterns, and a golden dragon.">
+  <title>A Golden New Year</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+  <div class="reading-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <div class="ambient-orb orb-one" aria-hidden="true"></div>
+  <div class="ambient-orb orb-two" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="A Golden New Year, home">
+      <span class="wordmark-mark" aria-hidden="true">龍</span>
+      <span>A golden new year</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#story">The story</a>
+      <a href="#traditions">Traditions</a>
+      <a href="#wishes">Wishes</a>
+      <a href="#countdown">Midnight</a>
+    </nav>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Turn sound on" aria-pressed="false">
+      <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="sound-label">Sound off</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero scene" id="top" aria-labelledby="hero-title">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="lantern-string lantern-string--left" aria-hidden="true">
+        <span class="wire"></span><i class="lantern red"></i><i class="lantern gold"></i><i class="lantern red"></i><i class="lantern gold"></i>
+      </div>
+      <div class="lantern-string lantern-string--right" aria-hidden="true">
+        <span class="wire"></span><i class="lantern gold"></i><i class="lantern red"></i><i class="lantern gold"></i><i class="lantern red"></i>
+      </div>
+
+      <div class="dragon-stage" aria-hidden="true">
+        <svg class="dragon" viewBox="0 0 900 560" role="img">
+          <defs>
+            <linearGradient id="dragonBody" x1="0" y1="0" x2="0.7" y2="1">
+              <stop offset="0" stop-color="#72d28a"/>
+              <stop offset=".38" stop-color="#15966b"/>
+              <stop offset=".72" stop-color="#08704f"/>
+              <stop offset="1" stop-color="#064532"/>
+            </linearGradient>
+            <linearGradient id="dragonScale" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d5f28c"/>
+              <stop offset=".45" stop-color="#72cf80"/>
+              <stop offset="1" stop-color="#19855d"/>
+            </linearGradient>
+            <linearGradient id="dragonBelly" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff0a2"/>
+              <stop offset=".5" stop-color="#e9bd59"/>
+              <stop offset="1" stop-color="#b77b31"/>
+            </linearGradient>
+            <linearGradient id="dragonMane" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffb14e"/>
+              <stop offset=".5" stop-color="#e33e38"/>
+              <stop offset="1" stop-color="#941b36"/>
+            </linearGradient>
+            <pattern id="dragonScales" width="32" height="28" patternUnits="userSpaceOnUse">
+              <path d="M0 0 C4 -8 10 -13 16 -13 C22 -13 28 -8 32 0 C28 4 22 10 16 13 C10 10 4 4 0 0Z M-16 14 C-12 6 -6 1 0 1 C6 1 12 6 16 14 C12 18 6 24 0 27 C-6 24 -12 18 -16 14Z" fill="#16865b" stroke="#9fe184" stroke-width="1.5"/>
+              <path d="M5 0 Q16 -10 27 0 M-11 14 Q0 4 11 14" fill="none" stroke="#d5f29c" stroke-width="1.2" opacity=".82"/>
+            </pattern>
+            <filter id="dragonGlow" x="-20%" y="-25%" width="140%" height="150%">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="dragon-body" filter="url(#dragonGlow)">
+            <path d="M175 266 L179 218 L205 249 L220 202 L243 247 L261 207 L281 249 L302 222 L309 267Z M517 402 L508 354 L534 378 L541 326 L562 367 L579 320 L595 363 L615 333 L610 382Z M604 171 L599 126 L626 151 L643 105 L663 139 L680 97 L697 139 L716 113 L718 158Z" fill="url(#dragonMane)" stroke="#f4c968" stroke-width="3" stroke-linejoin="round"/>
+            <path class="dragon-body-outline" d="M93 423 C154 363 183 239 286 260 C394 283 389 433 500 409 C620 383 512 196 617 145 C681 114 738 147 758 207" fill="none" stroke="#073f31" stroke-width="91" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M93 423 C154 363 183 239 286 260 C394 283 389 433 500 409 C620 383 512 196 617 145 C681 114 738 147 758 207" fill="none" stroke="url(#dragonBody)" stroke-width="79" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M93 423 C154 363 183 239 286 260 C394 283 389 433 500 409 C620 383 512 196 617 145 C681 114 738 147 758 207" fill="none" stroke="url(#dragonScales)" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M106 437 C168 383 208 282 286 293 C363 304 389 448 493 431 C549 422 559 395 557 365" fill="none" stroke="url(#dragonBelly)" stroke-width="22" stroke-linecap="round" stroke-dasharray="11 3"/>
+            <path d="M95 420 C67 396 48 378 27 369 C38 401 24 426 4 440 C38 440 50 463 45 489 C69 467 86 450 105 444Z" fill="url(#dragonMane)" stroke="#ffcb67" stroke-width="4"/>
+            <path d="M82 418 Q53 405 35 383 M82 428 Q48 429 24 448 M89 438 Q66 461 59 481" fill="none" stroke="#ffdc7b" stroke-width="4" stroke-linecap="round"/>
+
+            <g class="dragon-limbs">
+              <path d="M265 276 C238 246 223 220 201 205 M201 205 C187 191 180 175 183 162" fill="none" stroke="#07553d" stroke-width="22" stroke-linecap="round"/>
+              <path d="M265 276 C238 246 223 220 201 205 M201 205 C187 191 180 175 183 162" fill="none" stroke="#46aa70" stroke-width="14" stroke-linecap="round"/>
+              <path d="M183 165 C166 151 153 145 142 146 M183 165 C178 148 179 137 187 129 M185 166 C196 151 207 147 218 151" fill="none" stroke="#154c39" stroke-width="8" stroke-linecap="round"/>
+              <path d="M477 408 C463 449 451 470 430 481 M430 481 C413 487 400 484 389 476" fill="none" stroke="#07553d" stroke-width="23" stroke-linecap="round"/>
+              <path d="M477 408 C463 449 451 470 430 481 M430 481 C413 487 400 484 389 476" fill="none" stroke="#49ae70" stroke-width="15" stroke-linecap="round"/>
+              <path d="M391 477 C372 478 362 486 355 497 M391 477 C379 465 375 453 379 443 M391 478 C402 466 414 463 426 468" fill="none" stroke="#154c39" stroke-width="8" stroke-linecap="round"/>
+              <path d="M609 157 C586 128 574 109 571 88 M571 88 C562 71 550 61 536 58" fill="none" stroke="#07553d" stroke-width="21" stroke-linecap="round"/>
+              <path d="M609 157 C586 128 574 109 571 88" fill="none" stroke="#49ae70" stroke-width="13" stroke-linecap="round"/>
+              <path d="M537 58 C521 47 514 35 516 22 M537 58 C539 40 547 28 559 22 M537 59 C524 65 517 76 519 88" fill="none" stroke="#154c39" stroke-width="8" stroke-linecap="round"/>
+              <path d="M703 154 C699 124 705 101 716 84 M716 84 C723 67 736 57 750 55" fill="none" stroke="#07553d" stroke-width="20" stroke-linecap="round"/>
+              <path d="M703 154 C699 124 705 101 716 84" fill="none" stroke="#49ae70" stroke-width="12" stroke-linecap="round"/>
+              <path d="M750 55 C765 43 771 29 766 16 M750 55 C750 36 744 23 732 16 M750 56 C765 63 772 75 769 87" fill="none" stroke="#154c39" stroke-width="8" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(698 150)">
+              <g class="dragon-head">
+              <path d="M8 72 C-11 51 -9 19 10 -2 C30 -25 68 -30 94 -17 C112 -8 123 8 128 27 L166 38 L159 61 L127 63 C116 86 92 103 63 101 C37 100 19 89 8 72Z" fill="url(#dragonBody)" stroke="#073f31" stroke-width="9" stroke-linejoin="round"/>
+              <path d="M30 5 C18 -24 25 -45 43 -60 C48 -36 62 -28 73 -18 M67 -13 C72 -40 89 -55 110 -58 C96 -37 99 -20 107 -6" fill="none" stroke="url(#dragonBelly)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6 40 C-19 19 -31 2 -32 -21 C-15 -6 0 -4 14 2 M19 78 C0 97 -7 119 -2 140 C13 121 28 116 41 116 M35 89 C29 117 35 137 51 153 C55 131 67 118 81 109" fill="none" stroke="url(#dragonMane)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M26 33 C40 16 65 8 91 15 C111 20 124 33 132 46 C111 47 91 56 72 63 C55 70 38 65 26 55Z" fill="#28a66f" stroke="#8de08b" stroke-width="3"/>
+              <path d="M94 45 C118 37 140 36 166 40 L160 62 C139 69 117 68 97 61Z" fill="#16865d" stroke="#073f31" stroke-width="5"/>
+              <path d="M108 64 C129 68 147 65 160 59 C151 80 132 94 109 96 C96 92 87 82 84 71Z" fill="#d9aa57" stroke="#754b2b" stroke-width="3"/>
+              <path d="M119 70 L125 82 L131 70 M137 67 L143 78 L149 64" fill="#fff0b9" stroke="#9f6c39" stroke-width="2"/>
+              <path d="M141 48 Q146 44 151 48" fill="none" stroke="#44252b" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="91" cy="34" rx="12" ry="15" fill="#f5c34f" stroke="#532c28" stroke-width="4"/>
+              <ellipse cx="94" cy="35" rx="3.5" ry="10" fill="#1b1521"/>
+              <circle cx="95" cy="31" r="2.5" fill="#fff8d8"/>
+              <path d="M151 42 l7 -4 M151 51 l8 1" stroke="#593827" stroke-width="3" stroke-linecap="round"/>
+              <path d="M161 49 C190 34 205 22 214 4 M159 54 C190 52 211 48 230 34 M155 59 C184 70 203 80 215 97" fill="none" stroke="#f0c65f" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M22 17 C7 -3 6 -23 15 -42 C31 -24 44 -17 59 -13 M47 -4 C48 -27 59 -47 78 -61 C79 -38 87 -23 101 -12" fill="none" stroke="#b4e987" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M37 -19 L30 -53 L53 -31 M81 -24 L99 -57 L100 -20" fill="#e8bd59" stroke="#68462b" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M64 92 C71 112 69 130 59 149 C82 140 99 123 102 102" fill="url(#dragonMane)" stroke="#9e2937" stroke-width="3"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="hero-content">
+        <p class="eyebrow reveal"><span></span> one final moment <span></span></p>
+        <h1 id="hero-title" class="reveal">Welcome<br><em>2027.</em></h1>
+        <p class="hero-subtitle reveal">A new year is arriving.<br>Bring every hope you could not wait to begin.</p>
+        <button class="enter-button reveal" id="enter-button" type="button">
+          <span>Begin the celebration</span><span class="button-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+      <div class="year-ribbon" aria-hidden="true"><span>NEW BEGINNING</span><i></i><span>12 · 31 · 23:59</span></div>
+      <a class="scroll-cue" href="#story"><span></span> turn the page</a>
+    </section>
+
+    <section class="story-section scene section-pad" id="story" aria-labelledby="story-title">
+      <div class="light-cords light-cords--top" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="section-marker reveal"><span>01</span><i></i><span>THE YEAR THAT PASSED</span></div>
+      <div class="story-layout">
+        <div class="story-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span> a midnight letter</p>
+          <h2 id="story-title" class="reveal">Close the chapter.<br>Keep the <em>magic.</em></h2>
+          <div class="story-body reveal">
+            <p>Some years arrive quietly. Others change everything with a single hello, a brave decision, or one moment that finally makes us feel alive.</p>
+            <p>Tonight is for all of it: the lessons, the laughter, the doors that closed and the unexpected ones that opened. None of it was wasted. It shaped the person ready to meet tomorrow.</p>
+            <p class="signature">Carry forward the light.<br><span>Leave the rest behind.</span></p>
+          </div>
+        </div>
+        <aside class="midnight-card reveal" aria-label="A New Year postcard">
+          <div class="card-stars" aria-hidden="true">✦ · ✧</div>
+          <div class="postcard">
+            <span class="postcard-number">31</span>
+            <span class="postcard-month">DECEMBER</span>
+            <span class="postcard-script">Goodbye old year.<br><em>Hello, you.</em></span>
+            <span class="postcard-seal">2027</span>
+          </div>
+          <div class="champagne" aria-hidden="true">
+            <span class="bottle"><i></i></span>
+            <span class="bubbles"><b></b><b></b><b></b></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="traditions-section scene section-pad" id="traditions" aria-labelledby="traditions-title">
+      <div class="section-marker reveal"><span>02</span><i></i><span>OLD LIGHTS, NEW LUCK</span></div>
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> traditions for tomorrow</p>
+        <h2 id="traditions-title">Choose what you will<br>carry into <em>2027.</em></h2>
+        <p class="section-intro">Tap a card to reveal a small ritual for courage, joy, luck, and the life waiting ahead.</p>
+      </div>
+      <div class="tradition-grid">
+        <button class="tradition-card reveal" type="button" aria-expanded="false">
+          <span class="card-number">01 / LUCK</span><span class="card-symbol" aria-hidden="true">福</span>
+          <span class="card-title">Open the door<br>to good fortune</span>
+          <span class="card-hint">reveal the ritual <i>↗</i></span>
+          <span class="card-reveal">Make room before midnight. Clear a surface, arrange something beautiful, and let tomorrow begin with space for possibility.</span>
+        </button>
+        <button class="tradition-card reveal" type="button" aria-expanded="false">
+          <span class="card-number">02 / COURAGE</span><span class="card-symbol" aria-hidden="true">龍</span>
+          <span class="card-title">Say the brave<br>thing out loud</span>
+          <span class="card-hint">reveal the ritual <i>↗</i></span>
+          <span class="card-reveal">Write one promise you would be proud to keep. Keep it where you can see it, and let the year answer through action.</span>
+        </button>
+        <button class="tradition-card reveal" type="button" aria-expanded="false">
+          <span class="card-number">03 / JOY</span><span class="card-symbol" aria-hidden="true">喜</span>
+          <span class="card-title">Light up<br>the ordinary</span>
+          <span class="card-hint">reveal the ritual <i>↗</i></span>
+          <span class="card-reveal">Choose a song, a meal, or a person who feels like celebration. Joy grows when we give it somewhere to live.</span>
+        </button>
+        <button class="tradition-card reveal" type="button" aria-expanded="false">
+          <span class="card-number">04 / CONNECTION</span><span class="card-symbol" aria-hidden="true">缘</span>
+          <span class="card-title">Send one<br>honest message</span>
+          <span class="card-hint">reveal the ritual <i>↗</i></span>
+          <span class="card-reveal">Tell someone what their presence changed for you. No perfect words required—only a real one.</span>
+        </button>
+        <button class="tradition-card reveal" type="button" aria-expanded="false">
+          <span class="card-number">05 / WISDOM</span><span class="card-symbol" aria-hidden="true">和</span>
+          <span class="card-title">Keep what was<br>worth keeping</span>
+          <span class="card-hint">reveal the ritual <i>↗</i></span>
+          <span class="card-reveal">Name three things this year taught you. Let the lesson become a compass rather than a weight.</span>
+        </button>
+        <button class="tradition-card reveal" type="button" aria-expanded="false">
+          <span class="card-number">06 / BEGINNINGS</span><span class="card-symbol" aria-hidden="true">春</span>
+          <span class="card-title">Take the first<br>beautiful step</span>
+          <span class="card-hint">reveal the ritual <i>↗</i></span>
+          <span class="card-reveal">Do not wait to feel ready. One tiny act—sent, written, painted, or begun—can change the direction of the year.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="wish-section scene section-pad" id="wishes" aria-labelledby="wish-title">
+      <div class="wish-wash" aria-hidden="true"></div>
+      <div class="section-marker reveal"><span>03</span><i></i><span>A WISH TO KEEP</span></div>
+      <div class="section-heading reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> make a little wish</p>
+        <h2 id="wish-title">What are you calling<br>into <em>your year?</em></h2>
+      </div>
+      <div class="wish-stage reveal">
+        <div class="wish-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="wish-lantern" aria-hidden="true">
+          <span class="wish-lantern-top"></span>
+          <span class="wish-lantern-body"><b>願</b></span>
+          <span class="wish-lantern-bottom"></span>
+          <span class="wish-tassel"></span>
+        </div>
+        <div class="wish-controls">
+          <label for="wish-input">Your wish for 2027</label>
+          <div class="wish-entry">
+            <input id="wish-input" type="text" maxlength="80" placeholder="Write something beautiful..." autocomplete="off">
+            <button id="wish-button" type="button" aria-label="Send wish into the night">Send <span>↗</span></button>
+          </div>
+          <div class="wish-reading">
+            <p id="wish-result">A wish becomes real the moment you give it a direction.</p>
+            <button id="spark-button" type="button">Release a spark <span>✦</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="countdown-section scene" id="countdown" aria-labelledby="countdown-title">
+      <div class="countdown-sky" aria-hidden="true">
+        <span class="moon"></span>
+        <span class="constellation constellation-one">✦　·　✧</span>
+        <span class="constellation constellation-two">·　✦　·</span>
+      </div>
+      <div class="countdown-content reveal">
+        <p class="eyebrow"><span></span> midnight has arrived <span></span></p>
+        <h2 id="countdown-title">The new chapter<br>has begun</h2>
+        <div class="countdown" aria-label="Countdown to the next New Year">
+          <div><strong id="days">000</strong><span>Days</span></div>
+          <i>:</i>
+          <div><strong id="hours">00</strong><span>Hours</span></div>
+          <i>:</i>
+          <div><strong id="minutes">00</strong><span>Minutes</span></div>
+          <i>:</i>
+          <div><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+        <p class="countdown-note">Happy New Year. Wherever you are, the sky is shining.</p>
+      </div>
+      <div class="dragon-silhouette" aria-hidden="true">
+        <span class="dragon-tail"></span><span class="dragon-line"></span><span class="dragon-head-mini"></span>
+      </div>
+      <div class="ground-lights" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with a full heart <span>龍</span> for every beginning</p>
+  </footer>
+</body>
+</html>
